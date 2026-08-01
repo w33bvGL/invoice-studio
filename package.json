@@ -1,11 +1,11 @@
 {
   "name": "w33bvgl-invoice",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "type": "module",
   "private": true,
   "scripts": {
     "build": "nuxt build",
-    "dev": "nuxt dev -o",
+    "dev": "nuxt dev",
     "dev:tauri": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
