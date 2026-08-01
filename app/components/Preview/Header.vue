@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { inject } from 'vue'
+import { inject, computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useInvoiceStore } from '~/stores/invoice'
+import { formatDate } from '~/utils/formatDate'
+import { LOCALES } from '~/constants/locales'
 
 const store = useInvoiceStore()
 const { data } = storeToRefs(store)
 const tDoc = inject<Function>('tDoc')!
 
-const formatDate = (dateStr: string) => {
-  if (!dateStr) return '—'
-  return new Date(dateStr).toLocaleDateString()
-}
+const docLocale = computed(() =>
+    LOCALES.find((l) => l.code === data.value.docLang)?.language ?? 'en-US'
+)
 </script>
 
 <template>
@@ -26,11 +27,11 @@ const formatDate = (dateStr: string) => {
       </div>
       <div class="meta-item">
         <span class="meta-key">{{ tDoc('doc.issueDate') }}</span>
-        <span class="meta-val">{{ formatDate(data.date) }}</span>
+        <span class="meta-val">{{ formatDate(data.date, docLocale) }}</span>
       </div>
       <div class="meta-item">
         <span class="meta-key">{{ tDoc('doc.dueDate') }}</span>
-        <span class="meta-val due">{{ formatDate(data.dueDate) }}</span>
+        <span class="meta-val due">{{ formatDate(data.dueDate, docLocale) }}</span>
       </div>
     </div>
   </div>

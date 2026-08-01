@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { formatCurrency } from '~/utils/formatCurrency'
+
 interface Item {
   id: number
   description: string
@@ -16,9 +18,6 @@ defineProps<{
 defineEmits<{
   (e: 'remove'): void
 }>()
-
-const formatCurrency = (v: number, currency: string) =>
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: currency || 'USD' }).format(v)
 </script>
 
 <template>

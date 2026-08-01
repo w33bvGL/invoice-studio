@@ -2,17 +2,12 @@
 import { inject } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useInvoiceStore } from '~/stores/invoice'
+import { formatCurrency } from '~/utils/formatCurrency'
+import { calculateTotal } from '~/utils/calculateTotal'
 
 const store = useInvoiceStore()
 const { data } = storeToRefs(store)
 const tDoc = inject<Function>('tDoc')!
-
-const formatCurrency = (amount: number, currency: string) => {
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(amount)
-}
-const calculateTotal = (items: any[]) => {
-  return items.reduce((sum, item) => sum + (Number(item.qty || 0) * Number(item.rate || 0)), 0)
-}
 </script>
 
 <template>

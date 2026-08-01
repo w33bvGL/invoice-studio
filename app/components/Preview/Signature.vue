@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { inject } from 'vue'
+import { storeToRefs } from 'pinia'
 import { useInvoiceStore } from '~/stores/invoice'
 
 const store = useInvoiceStore()

@@ -2,16 +2,15 @@
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
 import { useInvoiceStore } from '~/stores/invoice'
+import { formatCurrency as formatCurrencyUtil } from '~/utils/formatCurrency'
+import { calculateTotal } from '~/utils/calculateTotal'
 
 const store = useInvoiceStore()
 const { data } = storeToRefs(store)
 
-const total = computed(() =>
-    data.value.items.reduce((s: number, i: any) => s + (Number(i.qty) || 0) * (Number(i.rate) || 0), 0)
-)
+const total = computed(() => calculateTotal(data.value.items))
 
-const formatCurrency = (v: number) =>
-    new Intl.NumberFormat('en-US', { style: 'currency', currency: data.value.currency || 'USD' }).format(v)
+const formatCurrency = (v: number) => formatCurrencyUtil(v, data.value.currency || 'USD')
 
 function addItem() {
   data.value.items.push({ id: Date.now(), description: '', qty: 1, rate: 0 })
