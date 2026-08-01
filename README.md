@@ -1,75 +1,41 @@
-# Nuxt Minimal Starter
+# Invoice Studio
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Invoice builder. Nuxt 4 SPA packaged as a desktop app (Windows/Linux) with [Tauri](https://v2.tauri.app/).
 
 ## Setup
 
-Make sure to install dependencies:
-
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
 ```
 
-## Development Server
+## Development
 
-Start the development server on `http://localhost:3000`:
+Web dev server (`http://localhost:3000`):
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
 pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
-
-Build the application for production:
+Desktop app in dev mode (requires the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/): Rust toolchain, and on Linux `webkit2gtk-4.1`/`rsvg2`/`libxdo` dev packages):
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+pnpm tauri dev
 ```
 
-Locally preview production build:
+## Building
+
+Static web build (used as the frontend for the desktop bundle):
 
 ```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
+pnpm generate
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Desktop app bundle for your current OS (installer under `src-tauri/target/release/bundle`):
+
+```bash
+pnpm tauri build
+```
+
+## Releases
+
+Pushing a GitHub release triggers `.github/workflows/release.yml`, which builds the desktop app for Windows and Linux, stamps the build with the release's tag version, and uploads the installers to the release assets.
