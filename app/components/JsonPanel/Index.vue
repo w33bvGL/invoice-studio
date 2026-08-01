@@ -2,46 +2,22 @@
 import { useInvoiceStore } from '~/stores/invoice'
 
 const store = useInvoiceStore()
+const { t } = useI18n()
 
 const mode = ref<'export' | 'import'>('export')
-const importText = ref('')
-const importError = ref('')
-const copied = ref(false)
+const importTabRef = ref<{ reset: () => void } | null>(null)
 
-const exportJson = computed(() => JSON.stringify(store.data, null, 2))
+const tabs = computed(() => [
+  { id: 'export' as const, label: t('jsonPanel.tabExport') },
+  { id: 'import' as const, label: t('jsonPanel.tabImport') }
+])
 
-async function copyJson() {
-  try {
-    await navigator.clipboard.writeText(exportJson.value)
-    copied.value = true
-    setTimeout(() => (copied.value = false), 1500)
-  } catch {}
-}
-
-function handleImport() {
-  importError.value = ''
-  try {
-    const parsed = JSON.parse(importText.value)
-    store.importJson(parsed)
-    importText.value = ''
-    store.closeJsonPanel()
-  } catch {
-    importError.value = 'Invalid JSON structure. Verify commas and keys.'
-  }
-}
-
-function handleDownload() {
-  store.exportJsonFile()
-}
-
-// Сбрасываем режим при каждом открытии
 watch(
     () => store.showJsonPanel,
     (open) => {
       if (open) {
         mode.value = 'export'
-        importText.value = ''
-        importError.value = ''
+        importTabRef.value?.reset()
       }
     }
 )
@@ -58,13 +34,19 @@ watch(
     </Transition>
 
     <Transition name="drawer-slide">
-      <div v-if="store.showJsonPanel" class="drawer" role="dialog" aria-modal="true" aria-label="JSON Toolkit">
+      <div v-if="store.showJsonPanel" class="drawer" role="dialog" aria-modal="true" :aria-label="$t('jsonPanel.title')">
         <div class="drawer-header">
-          <h4 class="drawer-title font-mono">JSON Toolkit</h4>
+          <h4 class="drawer-title font-mono">{{ $t('jsonPanel.title') }}</h4>
 
           <div class="tabs">
-            <button :class="['tab-btn', { active: mode === 'export' }]" @click="mode = 'export'">Export</button>
-            <button :class="['tab-btn', { active: mode === 'import' }]" @click="mode = 'import'">Import</button>
+            <button
+                v-for="tab in tabs"
+                :key="tab.id"
+                :class="['tab-btn', { active: mode === tab.id }]"
+                @click="mode = tab.id"
+            >
+              {{ tab.label }}
+            </button>
           </div>
 
           <UiButton variant="ghost" size="sm" @click="store.closeJsonPanel()">✕</UiButton>
@@ -72,45 +54,8 @@ watch(
 
         <div class="drawer-body">
           <Transition name="tab-fade" mode="out-in">
-            <div v-if="mode === 'export'" key="export" class="tab-content">
-              <div class="actions-row">
-                <span class="meta-info font-mono">invoice-{{ store.data.invoiceNo }}.json</span>
-                <div class="btn-group">
-                  <UiButton variant="ghost" size="sm" @click="handleDownload">
-                    <Icon name="heroicons:arrow-down-tray" class="btn-icon" />
-                    Download
-                  </UiButton>
-                  <UiButton variant="secondary" size="sm" @click="copyJson">
-                    <Icon :name="copied ? 'heroicons:check' : 'heroicons:clipboard'" class="btn-icon" />
-                    {{ copied ? 'Copied!' : 'Copy' }}
-                  </UiButton>
-                </div>
-              </div>
-              <pre class="code-view font-mono">{{ exportJson }}</pre>
-            </div>
-
-            <div v-else key="import" class="tab-content">
-              <UiTextArea
-                  v-model="importText"
-                  placeholder="Paste your invoice JSON here..."
-                  :rows="12"
-                  class="font-mono"
-              />
-
-              <Transition name="error-fade">
-                <div v-if="importError" class="error-box">{{ importError }}</div>
-              </Transition>
-
-              <div class="actions-row right">
-                <UiButton
-                    variant="primary"
-                    :disabled="!importText.trim()"
-                    @click="handleImport"
-                >
-                  Apply Data
-                </UiButton>
-              </div>
-            </div>
+            <JsonPanelExportTab v-if="mode === 'export'" key="export" />
+            <JsonPanelImportTab v-else ref="importTabRef" key="import" />
           </Transition>
         </div>
       </div>
@@ -202,14 +147,6 @@ watch(
   overflow-y: auto;
 }
 
-.tab-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  height: 100%;
-}
-
-/* Tab transition */
 .tab-fade-enter-active,
 .tab-fade-leave-active {
   transition: opacity 0.15s ease, transform 0.15s ease;
@@ -223,63 +160,10 @@ watch(
   transform: translateY(-4px);
 }
 
-.actions-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.actions-row.right {
-  justify-content: flex-end;
-}
-
-.btn-group {
-  display: flex;
-  gap: var(--space-xs);
-}
-
-.btn-icon {
-  width: 14px;
-  height: 14px;
-  margin-right: 2px;
-}
-
-.meta-info {
-  font-size: var(--font-xs);
-  color: var(--text-muted);
-}
-
-.code-view {
-  flex: 1;
-  background-color: var(--bg-body);
-  border: 1px solid var(--border-color);
-  padding: var(--space-md);
-  border-radius: var(--radius-base);
-  font-size: var(--font-xs);
-  overflow: auto;
-  white-space: pre-wrap;
-  color: var(--text-main);
-  min-height: 0;
-}
-
-.error-box {
-  background-color: oklch(95% 0.05 20);
-  border: 1px solid oklch(60% 0.15 20);
-  color: oklch(40% 0.15 20);
-  padding: var(--space-sm);
-  border-radius: var(--radius-base);
-  font-size: var(--font-xs);
-}
-
-.error-fade-enter-active,
-.error-fade-leave-active {
-  transition: opacity 0.2s ease, max-height 0.2s ease;
-  overflow: hidden;
-  max-height: 100px;
-}
-.error-fade-enter-from,
-.error-fade-leave-to {
-  opacity: 0;
-  max-height: 0;
+@media print {
+  .backdrop,
+  .drawer {
+    display: none !important;
+  }
 }
 </style>

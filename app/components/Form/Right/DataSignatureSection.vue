@@ -23,16 +23,16 @@ const clearSignature = () => {
 </script>
 
 <template>
-  <UiCard title="Подпись" icon="heroicons:pencil">
+  <UiCard :title="$t('right.data.signature.title')" icon="heroicons:pencil">
     <div class="signature-upload-flow">
       <div v-if="data.signatureImage" class="preview-box">
         <img :src="data.signatureImage" alt="Signature" />
-        <UiButton variant="ghost" size="sm" @click="clearSignature">Удалить</UiButton>
+        <UiButton variant="ghost" size="sm" @click="clearSignature">{{ $t('right.data.signature.remove') }}</UiButton>
       </div>
 
       <div v-else class="upload-input">
         <input type="file" accept="image/png, image/jpeg" @change="onFileChange" />
-        <span class="upload-hint">PNG или JPG (макс 256x256)</span>
+        <span class="upload-hint">{{ $t('right.data.signature.hint') }}</span>
       </div>
     </div>
   </UiCard>
