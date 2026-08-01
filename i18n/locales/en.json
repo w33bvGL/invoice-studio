@@ -1,4 +1,9 @@
 {
+  "toolbar": {
+    "toolkit": "Toolkit",
+    "export": "Export",
+    "print": "Print PDF"
+  },
   "doc": {
     "title": "INVOICE",
     "invoiceNo": "Invoice No",
@@ -26,62 +31,85 @@
     "signature": "Authorized Signature"
   },
   "left": {
-    "client": {
-      "title": "Ում (Հաճախորդ)",
-      "name": "Կազմակերպություն / Անուն",
-      "address": "Իրավաբանական հասցե",
-      "email": "Էլ. փոստ",
-      "phone": "Հեռախոս"
+    "document": {
+      "title": "Document",
+      "invoiceNo": "Invoice No",
+      "currency": "Currency",
+      "issueDate": "Issue Date",
+      "dueDate": "Due Date"
     },
     "contractor": {
-      "title": "Ումից (Կատարող)",
-      "badge": "Դուք",
-      "name": "Կազմակերպություն / Անուն",
-      "regNo": "Գրանցման №",
-      "tin": "ՀՎՀՀ",
-      "address": "Իրավաբանական հասցե",
-      "email": "Էլ. փոստ",
-      "phone": "Հեռախոս",
-      "website": "Կայք"
+      "title": "From (Contractor)",
+      "badge": "You",
+      "name": "Company / Name",
+      "regNo": "Reg No",
+      "tin": "TIN",
+      "address": "Legal Address",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website"
     },
-    "document": {
-      "title": "Փաստաթուղթ",
-      "invoiceNo": "Հաշիվ-ապրանքագրի №",
-      "currency": "Արժույթ",
-      "issueDate": "Դուրսգրման ամսաթիվ",
-      "dueDate": "Վճարման վերջնաժամկետ"
+    "client": {
+      "title": "To (Client)",
+      "name": "Company / Name",
+      "address": "Legal Address",
+      "email": "Email",
+      "phone": "Phone"
     }
   },
   "right": {
     "tab": {
-      "data": "Տվյալներ",
-      "design": "Դիզայն"
+      "data": "Data",
+      "design": "Design"
     },
     "data": {
       "items": {
-        "title": "Մատուցվող ծառայություններ",
-        "itemIndex": "Տող #{current}",
-        "description": "Նկարագրություն",
-        "qty": "Քանակ",
-        "rate": "Սակագին",
-        "amount": "Գումար",
-        "addRow": "Ավելացնել տող",
-        "totalDue": "Ընդամենը վճարման՝"
+        "title": "Line Items",
+        "itemIndex": "Item #{current}",
+        "description": "Description",
+        "qty": "Qty",
+        "rate": "Rate",
+        "amount": "Amount",
+        "addRow": "Add Row",
+        "totalDue": "Total Due:"
       },
       "bank": {
-        "title": "Բանկային տվյալներ",
-        "bankName": "Բանկի անվանում",
-        "accountNo": "Հաշվեհամար",
+        "title": "Bank Details",
+        "bankName": "Bank Name",
+        "accountNo": "Account No",
         "swift": "SWIFT / BIC",
         "iban": "IBAN"
       },
       "notes": {
-        "title": "Պայմաններ և նշումներ",
-        "placeholder": "Վճարման պայմաններ, լրացուցիչ կորպորատիվ նշումներ..."
+        "title": "Terms & Notes",
+        "placeholder": "Payment terms, additional corporate notes..."
+      },
+      "signature": {
+        "title": "Signature",
+        "remove": "Remove",
+        "hint": "PNG or JPG (max 256x256)"
       }
     },
     "design": {
-      "title": "Պրեսետի ընտրություն"
+      "language": {
+        "title": "Language Settings",
+        "label": "Document Language:"
+      },
+      "preset": {
+        "title": "Design",
+        "label": "Select Theme:"
+      }
     }
+  },
+  "jsonPanel": {
+    "title": "JSON Toolkit",
+    "tabExport": "Export",
+    "tabImport": "Import",
+    "download": "Download",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "applyData": "Apply Data",
+    "importPlaceholder": "Paste your invoice JSON here...",
+    "importError": "Invalid JSON structure. Verify commas and keys."
   }
 }

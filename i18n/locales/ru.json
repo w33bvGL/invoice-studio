@@ -1,50 +1,115 @@
 {
-  "invoice": {
-    "document": {
-      "title": "Document",
-      "invoiceNo": "Invoice No",
-      "currency": "Currency",
-      "issueDate": "Issue Date",
-      "dueDate": "Due Date"
-    },
-    "contractor": {
-      "title": "From (Contractor)",
-      "badge": "You",
-      "name": "Company / Name",
-      "regNo": "Reg No",
-      "tin": "TIN",
-      "address": "Legal Address",
-      "email": "Email",
-      "phone": "Phone",
-      "website": "Website"
-    },
-    "client": {
-      "title": "To (Client)",
-      "name": "Company / Name",
-      "address": "Legal Address",
-      "email": "Email",
-      "phone": "Phone"
-    },
+  "toolbar": {
+    "toolkit": "Инструменты",
+    "export": "Экспорт",
+    "print": "Печать PDF"
+  },
+  "doc": {
+    "title": "СЧЁТ",
+    "invoiceNo": "Номер счёта",
+    "issueDate": "Дата выставления",
+    "dueDate": "Срок оплаты",
+    "contractor": "ОТ КОГО (ИСПОЛНИТЕЛЬ)",
+    "client": "КОМУ (ЗАКАЗЧИК)",
+    "regNo": "Рег. номер",
+    "tin": "ИНН",
     "items": {
-      "title": "Line Items",
-      "itemIndex": "Item #{current}",
-      "description": "Description",
-      "qty": "Qty",
-      "rate": "Rate",
-      "amount": "Amount",
-      "addRow": "Add Row",
-      "totalDue": "Total Due:"
+      "description": "Описание",
+      "qty": "Кол-во",
+      "rate": "Цена",
+      "amount": "Сумма",
+      "totalDue": "Итого к оплате"
     },
     "bank": {
-      "title": "Bank Details",
-      "bankName": "Bank Name",
-      "accountNo": "Account No",
+      "title": "Банковские реквизиты",
+      "bankName": "Название банка",
+      "accountNo": "Номер счёта",
       "swift": "SWIFT / BIC",
       "iban": "IBAN"
     },
-    "notes": {
-      "title": "Terms & Notes",
-      "placeholder": "Payment terms, additional corporate notes..."
+    "notes": "Примечания",
+    "signature": "Уполномоченная подпись"
+  },
+  "left": {
+    "document": {
+      "title": "Документ",
+      "invoiceNo": "Номер счёта",
+      "currency": "Валюта",
+      "issueDate": "Дата выставления",
+      "dueDate": "Срок оплаты"
+    },
+    "contractor": {
+      "title": "От кого (Исполнитель)",
+      "badge": "Вы",
+      "name": "Компания / Имя",
+      "regNo": "Рег. номер",
+      "tin": "ИНН",
+      "address": "Юридический адрес",
+      "email": "Email",
+      "phone": "Телефон",
+      "website": "Веб-сайт"
+    },
+    "client": {
+      "title": "Кому (Заказчик)",
+      "name": "Компания / Имя",
+      "address": "Юридический адрес",
+      "email": "Email",
+      "phone": "Телефон"
     }
+  },
+  "right": {
+    "tab": {
+      "data": "Данные",
+      "design": "Дизайн"
+    },
+    "data": {
+      "items": {
+        "title": "Позиции счёта",
+        "itemIndex": "Позиция #{current}",
+        "description": "Описание",
+        "qty": "Кол-во",
+        "rate": "Цена",
+        "amount": "Сумма",
+        "addRow": "Добавить строку",
+        "totalDue": "Итого к оплате:"
+      },
+      "bank": {
+        "title": "Банковские реквизиты",
+        "bankName": "Название банка",
+        "accountNo": "Номер счёта",
+        "swift": "SWIFT / BIC",
+        "iban": "IBAN"
+      },
+      "notes": {
+        "title": "Условия и примечания",
+        "placeholder": "Условия оплаты, дополнительные заметки..."
+      },
+      "signature": {
+        "title": "Подпись",
+        "remove": "Удалить",
+        "hint": "PNG или JPG (макс. 256x256)"
+      }
+    },
+    "design": {
+      "language": {
+        "title": "Настройки языка",
+        "label": "Язык документа:"
+      },
+      "preset": {
+        "title": "Дизайн",
+        "label": "Выберите тему:"
+      }
+    }
+  },
+  "jsonPanel": {
+    "title": "JSON-инструменты",
+    "tabExport": "Экспорт",
+    "tabImport": "Импорт",
+    "download": "Скачать",
+    "copy": "Копировать",
+    "copied": "Скопировано!",
+    "applyData": "Применить данные",
+    "importPlaceholder": "Вставьте JSON счёта сюда...",
+    "importError": "Неверная структура JSON. Проверьте запятые и ключи."
   }
 }
