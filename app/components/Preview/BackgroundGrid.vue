@@ -17,4 +17,10 @@
   background-size: 40px 40px;
   background-position: center top;
 }
+
+@media print {
+  .background-grid {
+    display: none !important;
+  }
+}
 </style>

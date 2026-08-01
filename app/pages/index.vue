@@ -41,7 +41,16 @@
 }
 
 @media print {
-  .studio-workspace { display: block !important; }
-  .studio-canvas { overflow: visible !important; }
+  .studio-workspace {
+    display: block !important;
+    height: auto !important;
+  }
+  .studio-sidebar {
+    display: none !important;
+  }
+  .studio-canvas {
+    overflow: visible !important;
+    height: auto !important;
+  }
 }
 </style>

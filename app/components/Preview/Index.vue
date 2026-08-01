@@ -69,6 +69,15 @@ const currentThemeCss = computed(() => {
   position: relative;
   z-index: 1;
   text-align: left;
+  /* Faint horizontal guides every 297mm (A4 height) hint where page breaks
+     will fall on screen when the invoice spans more than one printed page. */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(297mm - 1px),
+    #e5e7eb calc(297mm - 1px),
+    #e5e7eb 297mm
+  );
 }
 
 .sheet-rule {
@@ -77,4 +86,26 @@ const currentThemeCss = computed(() => {
   margin-bottom: 32px;
 }
 
+@media print {
+  .preview-wrapper {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .scroll-area {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .invoice-sheet {
+    width: 210mm !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+  }
+}
 </style>

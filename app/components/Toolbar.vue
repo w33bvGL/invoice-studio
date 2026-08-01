@@ -103,4 +103,10 @@ function printInvoice() {
   height: 14px;
   margin-right: 2px;
 }
+
+@media print {
+  .toolbar {
+    display: none !important;
+  }
+}
 </style>
