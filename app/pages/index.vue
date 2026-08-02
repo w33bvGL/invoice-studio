@@ -44,11 +44,13 @@
   .studio-workspace {
     display: block !important;
     height: auto !important;
+    overflow: visible !important;
   }
   .studio-sidebar {
     display: none !important;
   }
   .studio-canvas {
+    display: block !important;
     overflow: visible !important;
     height: auto !important;
   }

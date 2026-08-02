@@ -98,6 +98,13 @@
     --text-main: var(--color-text);
     --text-muted: var(--color-text-subtle);
     --border-color: var(--color-border);
+
+    /* A4 geometry, shared by the on-screen sheet and the printed page. Printing
+       uses zero @page margins, so the sheet box matches the paper exactly and
+       --sheet-margin is the padding that keeps content off the edges. */
+    --sheet-width: 210mm;
+    --sheet-height: 297mm;
+    --sheet-margin: 12mm;
 }
 
 .dark {

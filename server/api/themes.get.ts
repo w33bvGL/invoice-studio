@@ -58,7 +58,7 @@ export default defineEventHandler(() => {
             name: 'Corporate (Dark)',
             css: `
                 .theme-corporate { font-family: 'Inter', sans-serif; }
-                .theme-corporate .sheet-header { background-color: #1f2937; color: #fff; padding: 32px; margin: -20mm -20mm 32px -20mm; }
+                .theme-corporate .sheet-header { background-color: #1f2937; color: #fff; padding: 32px; margin: calc(var(--sheet-margin) * -1) calc(var(--sheet-margin) * -1) 32px calc(var(--sheet-margin) * -1); }
                 .theme-corporate .invoice-title { color: #fff; }
                 .theme-corporate .meta-key, .theme-corporate .contractor-tagline { color: #9ca3af; }
                 .theme-corporate .items-table th { background-color: #1f2937; color: #fff; }

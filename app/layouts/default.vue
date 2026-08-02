@@ -24,4 +24,15 @@
     flex-direction: column;
     overflow: hidden;
   }
+
+  /* The app shell is locked to the viewport on screen; on paper it has to grow
+     with the invoice, otherwise everything past the first page gets clipped. */
+  @media print {
+    .layout-container,
+    .layout-content {
+      display: block !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+  }
 </style>

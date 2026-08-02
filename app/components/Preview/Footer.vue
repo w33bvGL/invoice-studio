@@ -41,7 +41,10 @@ const tDoc = inject<Function>('tDoc')!
 
 <style scoped>
 .footer-wrapper {
-  margin-top: auto;
+  /* Follows the items instead of being pushed to the bottom of the sheet: the
+     sheet is a block box so it survives page breaks, and an auto margin has no
+     meaning there. */
+  margin-top: 24px;
 }
 .bank-card {
   padding: 20px;

@@ -56,12 +56,17 @@ const currentThemeCss = computed(() => {
 
 .invoice-sheet {
   background-color: #ffffff;
-  width: 210mm;
-  min-height: 297mm;
-  padding: 12mm;
+  width: var(--sheet-width);
+  min-height: var(--sheet-height);
+  padding: var(--sheet-margin);
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
+  /* Plain block flow, both here and on paper: print engines split block boxes
+     across pages reliably, while a fragmented flex container drops rows onto
+     random pages and leaves blank ones in between. */
+  display: block;
+  /* The scroll area is a flex column, so without this the sheet is squeezed
+     back to the viewport height and long invoices spill outside the paper. */
+  flex-shrink: 0;
   color: #111827;
   font-size: 14px;
   line-height: 1.5;
@@ -69,15 +74,16 @@ const currentThemeCss = computed(() => {
   position: relative;
   z-index: 1;
   text-align: left;
-  /* Faint horizontal guides every 297mm (A4 height) hint where page breaks
-     will fall on screen when the invoice spans more than one printed page. */
-  background-image: repeating-linear-gradient(
+  /* Faint horizontal guides every A4 height hint where page breaks will fall on
+     screen when the invoice spans more than one printed page. The sheet box maps
+     1:1 to the paper, so a one-page invoice puts the line on its own bottom edge. */
+  background-image: linear-gradient(
     to bottom,
-    transparent 0,
-    transparent calc(297mm - 1px),
-    #e5e7eb calc(297mm - 1px),
-    #e5e7eb 297mm
+    transparent calc(100% - 1px),
+    #e5e7eb calc(100% - 1px)
   );
+  background-size: 100% var(--sheet-height);
+  background-repeat: repeat-y;
 }
 
 .sheet-rule {
@@ -101,11 +107,16 @@ const currentThemeCss = computed(() => {
   }
 
   .invoice-sheet {
-    width: 210mm !important;
-    min-height: 0 !important;
+    /* One A4 is the floor, never the ceiling: a short invoice still fills a full
+       page, a long one flows onto as many pages as it needs. */
+    width: var(--sheet-width) !important;
+    max-width: none !important;
+    min-height: var(--sheet-height) !important;
+    height: auto !important;
     margin: 0 !important;
     box-shadow: none !important;
     background-image: none !important;
+    overflow: visible !important;
   }
 }
 </style>

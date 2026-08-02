@@ -1,4 +1,7 @@
 @media print {
+    /* Zero page margins: the sheet's own padding provides the white border, and
+       with no margin box left the browser has nowhere to print its own header
+       and footer (page number, date, source URL). */
     @page {
         size: A4;
         margin: 0;
@@ -8,16 +11,21 @@
     body {
         margin: 0 !important;
         padding: 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
         background: #ffffff !important;
     }
 
-    /* Repeat the table header/footer on every printed page of a multi-page invoice. */
+    /* Repeat the column headers on every printed page of a multi-page invoice. */
     .items-table thead {
         display: table-header-group;
     }
 
+    /* The grand total is not a running footer — it must appear once, after the
+       last item, instead of being repeated at the bottom of every page. */
     .items-table tfoot {
-        display: table-footer-group;
+        display: table-row-group;
     }
 
     /* Never split a row or a card across a page boundary. */
